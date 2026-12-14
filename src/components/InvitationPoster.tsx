@@ -24,9 +24,8 @@ function PosterLeg({ leg }: { leg: FlightLeg }) {
         </span>
       </div>
       <p
-        className={`mt-1.5 font-display text-[15px] font-bold leading-tight ${
-          venueKnown ? 'text-navy' : 'text-slate-500'
-        }`}
+        className={`mt-1.5 font-display text-[15px] font-bold leading-tight ${venueKnown ? 'text-navy' : 'text-slate-500'
+          }`}
       >
         {venueKnown ? leg.venue : 'Details to follow'}
       </p>
@@ -74,7 +73,7 @@ export function InvitationPoster({ ref }: InvitationPosterProps) {
         <img
           src={event.heroImage}
           alt=""
-          className="h-[290px] w-full object-cover object-[center_32%]"
+          className="h-full w-full object-cover object-[center_32%]"
         />
       )}
 
@@ -83,9 +82,8 @@ export function InvitationPoster({ ref }: InvitationPosterProps) {
           Passenger / Celebrant
         </p>
         <p
-          className={`mt-1 font-display text-[26px] font-extrabold leading-tight ${
-            isPlaceholder(event.celebrantName) ? 'text-slate-500' : 'text-navy'
-          }`}
+          className={`mt-1 font-display text-[26px] font-extrabold leading-tight ${isPlaceholder(event.celebrantName) ? 'text-slate-500' : 'text-navy'
+            }`}
         >
           {event.celebrantName}
         </p>

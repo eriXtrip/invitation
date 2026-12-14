@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <title>OG preview source</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      background: linear-gradient(150deg, #ffffff 0%, #f1f5f9 52%, #e0f2fe 100%);
+      color: #0f172a;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #0b57d0;
+    }
+
+    .eyebrow svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    h1 {
+      margin: 10px 0 0;
+      font-family: "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span {
+      color: #0b57d0;
+    }
+
+    .sub {
+      margin: 9px 0 0;
+      font-size: 17px;
+      color: #475569;
+    }
+
+    .sub strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .envelope {
+      position: relative;
+      width: 600px;
+      height: 400px;
+      margin-top: 26px;
+      border-radius: 18px;
+      background: #0f172a;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        inset 0 -24px 48px rgba(0, 0, 0, 0.4),
+        0 32px 60px -30px rgba(15, 23, 42, 0.6);
+    }
+
+    .pass {
+      position: absolute;
+      left: 50%;
+      top: 6%;
+      z-index: 2;
+      width: 84%;
+      height: 56%;
+      transform: translateX(-50%);
+      overflow: hidden;
+      border-radius: 10px 10px 0 0;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .pass-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      background: #0b57d0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .pass-head span:last-child {
+      color: #e0f2fe;
+      letter-spacing: 0.06em;
+    }
+
+    .pass-body {
+      padding: 12px 14px 0;
+    }
+
+    .bar {
+      height: 7px;
+      margin-bottom: 7px;
+      border-radius: 4px;
+      background: #e2e8f0;
+    }
+
+    .bar.w-2-3 {
+      width: 66%;
+    }
+
+    .bar.w-1-2 {
+      width: 50%;
+    }
+
+    .bar.light {
+      height: 5px;
+      background: #f1f5f9;
+    }
+
+    .bar.w-full {
+      width: 100%;
+    }
+
+    .bar.w-4-5 {
+      width: 80%;
+    }
+
+    .bar-gap {
+      height: 12px;
+    }
+
+    .flap {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+    }
+
+    .flap-left {
+      background: #12203a;
+      clip-path: polygon(0 0, 0 100%, 50% 50%);
+    }
+
+    .flap-right {
+      background: #101d33;
+      clip-path: polygon(100% 0, 100% 100%, 50% 50%);
+    }
+
+    .flap-bottom {
+      background: #16233c;
+      clip-path: polygon(0 100%, 100% 100%, 50% 50%);
+    }
+
+    .flap-top {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 62%;
+      z-index: 10;
+      background: linear-gradient(to bottom, #1b2a47, #0f172a);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    .airmail {
+      position: absolute;
+      inset: 8px;
+      z-index: 20;
+      border-radius: 14px;
+      padding: 3px;
+      pointer-events: none;
+      opacity: 0.95;
+      background: repeating-linear-gradient(45deg,
+          #0b57d0 0 9px,
+          #e2e8f0 9px 18px);
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 62%;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 26%, #fbbf24, #d97706 58%, #b45309);
+      box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.55),
+        inset 0 -4px 8px rgba(120, 53, 15, 0.65),
+        0 10px 20px -6px rgba(15, 23, 42, 0.6);
+    }
+
+    .seal::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1px dashed rgba(15, 23, 42, 0.3);
+    }
+
+    .seal svg {
+      width: 26px;
+      height: 26px;
+      color: #0f172a;
+      transform: rotate(-12deg);
+    }
+
+    .footer {
+      margin: 22px 0 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="eyebrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 22h20" />
+      <path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l1.5-.5L11 9l4.5-2.5a2 2 0 0 1 2.7.7l.1.2a2 2 0 0 1-.7 2.7L13 12.5 15.5 17H14l-3-2-2.5 1.5a2 2 0 0 1-2.14-.1Z" />
+    </svg>
+    A holy christening
+  </div>
+  <h1>YOU&apos;RE INVITED<span>!!</span></h1>
+  <p class="sub"><strong>Clint Raven L. Briones</strong> · December 25, 2026</p>
+
+  <div class="envelope">
+    <div class="pass">
+      <div class="pass-head">
+        <span>Boarding pass</span>
+        <span>CHR-2026</span>
+      </div>
+      <div class="pass-body">
+        <div class="bar w-2-3"></div>
+        <div class="bar w-1-2"></div>
+        <div class="bar-gap"></div>
+        <div class="bar light w-full"></div>
+        <div class="bar light w-4-5"></div>
+      </div>
+    </div>
+
+    <div class="flap flap-left"></div>
+    <div class="flap flap-right"></div>
+    <div class="flap flap-bottom"></div>
+    <div class="flap-top"></div>
+    <div class="airmail"></div>
+
+    <div class="seal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 22h20" />
+        <path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l1.5-.5L11 9l4.5-2.5a2 2 0 0 1 2.7.7l.1.2a2 2 0 0 1-.7 2.7L13 12.5 15.5 17H14l-3-2-2.5 1.5a2 2 0 0 1-2.14-.1Z" />
+      </svg>
+    </div>
+  </div>
+
+  <p class="footer">Air mail · First class · Legazpi City</p>
+</body>
+
+</html>

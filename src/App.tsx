@@ -3,14 +3,21 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { BoardingPassCard } from './components/BoardingPassCard'
 import { EnvelopeGate } from './components/EnvelopeGate'
 import { HeroSection } from './components/HeroSection'
+import { PlaneTransition } from './components/PlaneTransition'
 
 function App() {
   const [opened, setOpened] = useState(false)
+  const [flying, setFlying] = useState(false)
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     if (opened) window.scrollTo({ top: 0 })
   }, [opened])
+
+  function handleOpen() {
+    setOpened(true)
+    if (!reduceMotion) setFlying(true)
+  }
 
   return (
     <main className="relative min-h-[100dvh] overflow-x-hidden bg-mist">
@@ -21,7 +28,7 @@ function App() {
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -24 }}
             transition={{ duration: 0.35, ease: 'easeIn' }}
           >
-            <EnvelopeGate onOpen={() => setOpened(true)} />
+            <EnvelopeGate onOpen={handleOpen} />
           </motion.div>
         ) : (
           <motion.div
@@ -41,6 +48,8 @@ function App() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <PlaneTransition active={flying} onComplete={() => setFlying(false)} />
     </main>
   )
 }
