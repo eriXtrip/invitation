@@ -69,7 +69,7 @@ export const event: EventDetails = {
     time: "11:30 AM",
     venue: "ANF CANTEEN",
     address: "L. Los Baños Avenue Barangay 24 – Rizal Street",
-    landmark: "Along side Eat n' Run Infont of old Hepa and Near 101 Shopping Mall",
+    landmark: "Alongside Eat n' Run, in front of Old Hepa, and near 101 Shopping Mall",
     mapUrl: "https://maps.app.goo.gl/8TWh1L9oboapH93V6",
     mapLabel: "View flight map",
   },
