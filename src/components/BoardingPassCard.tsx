@@ -4,6 +4,7 @@ import { event } from '../data/eventDetails'
 import { CelebrantGallery } from './CelebrantGallery'
 import { CountdownTimer } from './CountdownTimer'
 import { FlightLegSection } from './FlightLegSection'
+import { GoodparentsSection } from './GoodparentsSection'
 import { InvitationModal } from './InvitationModal'
 import { TicketStubFooter } from './TicketStubFooter'
 
@@ -91,6 +92,15 @@ export function BoardingPassCard() {
 
         <div className="overflow-hidden bg-white">
           <FlightLegSection leg={event.reception} />
+        </div>
+
+        <div aria-hidden="true" className="mx-5 border-t-2 border-dashed border-perf" />
+
+        <div className="overflow-hidden bg-white">
+          <GoodparentsSection
+            godmothers={event.godmothers}
+            godfathers={event.godfathers}
+          />
         </div>
 
         <div aria-hidden="true" className="mx-5 border-t-2 border-dashed border-perf" />

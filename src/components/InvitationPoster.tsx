@@ -128,6 +128,44 @@ export function InvitationPoster({ ref }: InvitationPosterProps) {
         <PosterLeg leg={event.reception} />
       </div>
 
+      <div className="mx-5 mb-5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3">
+        <p className="text-center font-mono text-[8px] uppercase tracking-[0.16em] text-cobalt">
+          Ninang &amp; Ninong
+        </p>
+        <div className="mt-2 grid grid-cols-2 gap-3">
+          <div>
+            <p className="text-center font-mono text-[7px] uppercase tracking-[0.12em] text-slate-500">
+              Goodmother
+            </p>
+            <div className="mt-1 space-y-0.5">
+              {event.godmothers.map((name) => (
+                <p
+                  key={name}
+                  className="text-center text-[9px] leading-[1.25] text-navy"
+                >
+                  {name}
+                </p>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="text-center font-mono text-[7px] uppercase tracking-[0.12em] text-slate-500">
+              Goodfather
+            </p>
+            <div className="mt-1 space-y-0.5">
+              {event.godfathers.map((name) => (
+                <p
+                  key={name}
+                  className="text-center text-[9px] leading-[1.25] text-navy"
+                >
+                  {name}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="bg-cobalt px-5 py-4 text-white">
         <div className="flex items-start justify-between gap-4">
           <div>

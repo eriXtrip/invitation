@@ -19,6 +19,8 @@ export interface EventDetails {
   celebrantName: string
   celebrantSubtitle: string
   eventTitle: string
+  godmothers: string[]
+  godfathers: string[]
   flightNumber: string
   flightDateLabel: string
   flightDateISO: string
@@ -44,6 +46,41 @@ export const event: EventDetails = {
   celebrantName: "Clint Raven L. Briones",
   celebrantSubtitle: "Our little miracle, ready for takeoff",
   eventTitle: "Holy Christening",
+  godmothers: [
+    "Lea Buenaobra",
+    "Lenlen Llacer",
+    "Ma.Nesly Llacer",
+    "Jelian Ramos",
+    "Key Ann Mirabete",
+    "Jackielyn Ramos",
+    "Jho Catan Tomas-Añonuevo",
+    "Norie Rebusora",
+    "Renalyn Salve",
+    "Sis Aloha Azyhkram",
+    "Angelica Cadag",
+    "Irish Labayo",
+    "Violeta Azupardo",
+    "Margie Llacer",
+    "Ma Pamela Lomerio Malaca",
+  ],
+  godfathers: [
+    "Destine Daep",
+    "Jessie Leoder",
+    "Nier Briones",
+    "Charlie Avila",
+    "Gerald Ecal",
+    "Ely Manly",
+    "Daniel Fernando Asejo II",
+    "Jaypee Baranda",
+    "Daniel Briones",
+    "Dominggo Balla",
+    "Alex Baroña",
+    "Celso Leron",
+    "Clark Lana",
+    "Justin Carlo C. Lana",
+    "Christian M. Apun",
+    "John Deo Revadeo",
+  ],
   flightNumber: "CHR-2026",
   flightDateLabel: "Dec 25, 2026",
   flightDateISO: "2026-12-25T09:00:00+08:00",
