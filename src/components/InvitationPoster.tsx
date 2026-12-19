@@ -135,7 +135,7 @@ export function InvitationPoster({ ref }: InvitationPosterProps) {
         <div className="mt-2 grid grid-cols-2 gap-3">
           <div>
             <p className="text-center font-mono text-[7px] uppercase tracking-[0.12em] text-slate-500">
-              Goodmother
+              Godmother
             </p>
             <div className="mt-1 space-y-0.5">
               {event.godmothers.map((name) => (
@@ -150,7 +150,7 @@ export function InvitationPoster({ ref }: InvitationPosterProps) {
           </div>
           <div>
             <p className="text-center font-mono text-[7px] uppercase tracking-[0.12em] text-slate-500">
-              Goodfather
+              Godfather
             </p>
             <div className="mt-1 space-y-0.5">
               {event.godfathers.map((name) => (
