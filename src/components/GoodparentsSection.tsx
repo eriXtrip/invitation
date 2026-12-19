@@ -45,8 +45,8 @@ export function GoodparentsSection({
       </h3>
 
       <div className="mt-4 grid grid-cols-2 gap-2.5">
-        <NameList title="Goodmother" names={godmothers} />
-        <NameList title="Goodfather" names={godfathers} />
+        <NameList title="Godmother" names={godmothers} />
+        <NameList title="Godfather" names={godfathers} />
       </div>
     </section>
   )
